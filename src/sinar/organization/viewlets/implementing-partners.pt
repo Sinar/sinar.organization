@@ -3,11 +3,13 @@
     <h6>Partners</h6>
     <span tal:repeat="partner view/implementing">
        <a tal:attributes="href partner/absolute_url;
-                          alt partner/title;
                           title partner/title;"
-                          href="" alt="" title="">
-        <img tal:condition="partner/image" tal:attributes="src string:
-        ${partner/absolute_url}/@@images/image/thumb" class="img-thumbnail">
+                          href="" title="">
+        <img tal:condition="partner/image"
+             tal:attributes="src string:${partner/absolute_url}/@@images/image/thumb;
+                             alt partner/title"
+             class="img-thumbnail"
+             style="max-width: min(100%, 128px); max-height: 128px; object-fit: contain;" />
         <span tal:condition="not: partner/image"
               tal:replace="partner/title" />
        </a>
